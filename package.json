@@ -4,13 +4,13 @@
     "scripts": {
         "format": "prettier --write .",
         "start": "npm run serve",
-        "build-css": "compass compile --environment production ./styles",
+        "build-css": "bundle exec ruby scripts/compass.rb compile --environment production ./styles",
         "build-js": "esbuild scripts/main.js --bundle --minify --outfile=app-built.js",
         "build": "npm run build-css && npm run build-js",
-        "watch:jekyll": "jekyll serve --watch --config _config.yml,_config-local.yml,_config-dev.yml --drafts",
-        "watch:css": "compass watch ./styles",
+        "watch:jekyll": "bundle exec jekyll serve --watch --config _config.yml,_config-local.yml,_config-dev.yml --drafts",
+        "watch:css": "bundle exec ruby scripts/compass.rb watch ./styles",
         "serve": "run-p 'watch:*'",
-        "serve:prod": "npm run build && jekyll serve --config _config.yml,_config-local.yml"
+        "serve:prod": "npm run build && bundle exec jekyll serve --config _config.yml,_config-local.yml"
     },
     "devDependencies": {
         "esbuild": "^0.25.0",

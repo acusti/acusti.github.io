@@ -17,16 +17,23 @@ To build the production JS and CSS bundles:
 yarn build
 ```
 
+The stylesheets are still compiled with Compass, which is no longer maintained.
+The `build-css` and `watch:css` scripts run it through `scripts/compass.rb` so
+that it works on current Ruby, so use those rather than calling `compass` directly.
+
+Jekyll needs a UTF-8 locale. If your shell doesn’t set one, prefix the commands
+below with `LANG=en_US.UTF-8`.
+
 To start the jekyll server with development configuration, drafts support, and CSS regeneration:
 
 ```bash
-jekyll serve --watch --config _config.yml,_config-local.yml,_config-dev.yml --drafts
+yarn serve
 ```
 
 To start the jekyll server with production configuration:
 
 ```bash
-yarn build && jekyll serve --config _config.yml,_config-local.yml
+yarn serve:prod
 ```
 
 ## Analytics
