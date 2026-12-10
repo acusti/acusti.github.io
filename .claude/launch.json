@@ -1,0 +1,11 @@
+{
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "jekyll",
+            "runtimeExecutable": "bash",
+            "runtimeArgs": ["-c", "LANG=en_US.UTF-8 yarn serve"],
+            "port": 4000
+        }
+    ]
+}
