@@ -20,14 +20,56 @@
 .posts-list {
     margin-bottom: 1.5em;
     line-height: 1.2;
+}
+
+/*
+ * Dates sit in a narrow column beside the titles, right-aligned so the years
+ * line up. The list is `.posts-list` itself in the archive and a child of it on
+ * the homepage.
+ */
+:is(dl.posts-list, .posts-list > dl) {
+    --date-column: 5.75rem;
+    --date-gap: 1.25rem;
+
+    display: grid;
+    grid-template-columns: var(--date-column) 1fr;
+    column-gap: var(--date-gap);
+    row-gap: 1rem;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+
+    /* With room in the margin, hang the dates there so the titles stay in line
+       with the heading above them */
+    @media (min-width: 1040px) {
+        margin-left: calc(-1 * (var(--date-column) + var(--date-gap)));
+    }
 
     & dt.post__date {
-        margin-bottom: 0;
-        color: var(--color-text-muted);
+        margin: 0;
+        text-align: right;
+        white-space: nowrap;
+        /* Drop the tracking after the last letter, so the right edge is true */
+        margin-right: -0.08em;
     }
 
     & dd {
-        padding-bottom: 0.75rem;
-        margin-bottom: 0.75rem;
+        margin: 0;
+        text-align: left;
+        -webkit-hyphens: manual;
+        hyphens: manual;
+    }
+
+    /* Too narrow for a column: the date sits just above its title */
+    @media (max-width: 500px) {
+        display: block;
+
+        & dt.post__date {
+            text-align: left;
+            margin-bottom: 0.2rem;
+        }
+
+        & dd {
+            margin-bottom: 1rem;
+        }
     }
 }
