@@ -19,9 +19,4 @@
             hyphens: none;
         }
     }
-
-    & .link--more {
-        margin-top: 0;
-        float: right;
-    }
 }
