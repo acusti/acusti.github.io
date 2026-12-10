@@ -1,22 +1,93 @@
 .home__intro {
-    display: flex;
+    display: flow-root;
+    /* A little narrower than the post list, so more lines follow the reel */
+    max-width: 660px;
 
     > p {
         width: 100%;
         max-width: 100%;
 
-        &:first-child {
-            margin-left: -30px;
-            margin-right: 25px;
-
-            @media (max-width: 630px) {
-                display: none;
-            }
-        }
-
         & a {
             -webkit-hyphens: none;
             hyphens: none;
+
+            /* Justified text: split at a soft hyphen rather than open a gap */
+            @media (min-width: 501px) {
+                -webkit-hyphens: manual;
+                hyphens: manual;
+            }
         }
+    }
+}
+
+/* Keeps the last words together, and unhyphenated */
+.home__tail {
+    white-space: nowrap;
+}
+
+/* The illustration, floated so the text follows its outline */
+.home__image {
+    float: left;
+    width: 50%;
+    /* Room for shape-margin at the reel’s widest point: it can’t pass this box */
+    margin-right: 14px;
+    /* Hang the reel out past the left edge of the column */
+    margin-left: -30px;
+    /* Keeps the same space above “Latest” when the reel is the lowest thing */
+    margin-bottom: 27px;
+    /* Right reel (a circle), then the narrower deck below it */
+    shape-outside: polygon(
+            0 0,
+            76.9% 0,
+            84.9% 1.7%,
+            88.5% 3.6%,
+            93.2% 7.9%,
+            96.9% 13.6%,
+            99.2% 20%,
+            /* Held to 33%, past the true curve, to push the fourth line out */
+            100% 27.1%,
+            100% 33%,
+            99.2% 34%,
+            /* Drawn inside the lower curve, so those lines sit closer to it */
+            95.5% 40.7%,
+            91% 46.3%,
+            85.5% 50.4%,
+            83.1% 55%,
+            83.1% 100%,
+            0 100%
+        )
+        content-box;
+    shape-margin: 14px;
+
+    @media (max-width: 630px) {
+        display: none;
+    }
+}
+
+/* Three-line drop cap, floated so those lines follow the slope of the W */
+.home__cap {
+    float: left;
+    height: 0.844em;
+    font-size: 5.33em;
+    line-height: 0.844em;
+    /* Room beside the top serif, which reaches the edge of the letter’s box */
+    margin-right: 5px;
+    color: var(--color-accent-dark-alt);
+    /* Its right-hand stroke, in the W’s own ems */
+    shape-outside: polygon(
+            0 0,
+            0.99em 0,
+            0.99em 0.077em,
+            0.912em 0.146em,
+            0.706em 0.771em,
+            0.706em 0.844em,
+            0 0.844em
+        )
+        content-box;
+    shape-margin: 7px;
+
+    /* Tuck it into the curve of the reel */
+    @media (min-width: 631px) {
+        margin-left: -23px;
     }
 }

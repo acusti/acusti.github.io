@@ -1,7 +1,6 @@
 /* Drop cap */
 article.post > p:first-of-type::first-letter,
-article.page > p:first-of-type::first-letter,
-article.home__intro > p:last-child::first-letter {
+article.page > p:first-of-type::first-letter {
     -webkit-initial-letter: 3;
     initial-letter: 3;
     padding-right: 0.4rem;
@@ -175,10 +174,6 @@ article {
     font-style: italic;
     color: var(--color-text-muted);
     text-shadow: 1px 1px 1px black;
-}
-
-article.home__intro > p:last-child::first-letter {
-    padding-right: 0.3rem;
 }
 
 /* Mobile Safari (iPad, iPhone and iPod Touch) */
