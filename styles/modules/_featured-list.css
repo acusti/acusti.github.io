@@ -1,0 +1,125 @@
+/*
+ * These selectors are written out instead of nested under a shared parent: the
+ * two lists have different specificity, and `:is()` would give both the higher
+ * one, so `min-height` here would override `article .sites li` below.
+ */
+article .standout,
+.page--work .page > ul {
+    /* Override widths from _structure.sass:60 */
+    width: 91%;
+    max-width: 942px;
+    text-align: left;
+    /* Left padding is just to better center items */
+    padding: 0 0 1em 8px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 500px) {
+    article .standout,
+    .page--work .page > ul {
+        width: 100%;
+        padding-left: 0;
+        /* Reset regular max-width value */
+        max-width: 100%;
+    }
+}
+
+article .standout li,
+.page--work .page > ul li {
+    list-style: none;
+    padding: 10px 12px;
+    width: 31.75%;
+    min-height: 60px;
+    margin: 0 7px 11px 0;
+    display: inline-block;
+    vertical-align: top;
+    background-color: rgba(0, 0, 0, 0.15);
+    /* Typography */
+    font-size: 1rem;
+}
+
+article .standout li > a:first-child,
+article .standout li .title,
+.page--work .page > ul li > a:first-child,
+.page--work .page > ul li .title {
+    display: block;
+}
+
+@media (min-width: 860px) {
+    article .standout li,
+    .page--work .page > ul li {
+        width: 32%;
+    }
+}
+
+@media (max-width: 780px) {
+    article .standout li,
+    .page--work .page > ul li {
+        width: 48%;
+    }
+}
+
+@media (max-width: 510px) {
+    article .standout li,
+    .page--work .page > ul li {
+        width: 47%;
+    }
+}
+
+@media (max-width: 500px) {
+    article .standout li,
+    .page--work .page > ul li {
+        width: 100%;
+        background: none;
+    }
+
+    article .standout li > a:first-child,
+    article .standout li > p > a:first-child,
+    article .standout li .title,
+    .page--work .page > ul li > a:first-child,
+    .page--work .page > ul li > p > a:first-child,
+    .page--work .page > ul li .title {
+        margin-left: -12px;
+        padding-left: 12px;
+    }
+}
+
+article .standout li code,
+.page--work .page > ul li code {
+    font-size: 0.9rem;
+}
+
+article .standout li > a:first-child,
+article .standout li > p > a:first-child,
+article .standout li .title,
+.page--work .page > ul li > a:first-child,
+.page--work .page > ul li > p > a:first-child,
+.page--work .page > ul li .title {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0.375rem;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+article .standout li > a:first-child:hover,
+article .standout li > p > a:first-child:hover,
+.page--work .page > ul li > a:first-child:hover,
+.page--work .page > ul li > p > a:first-child:hover {
+    background-image: none;
+    text-decoration: underline;
+}
+
+article {
+    & .sites li {
+        min-height: 160px;
+
+        @media (max-width: 500px) {
+            min-height: 140px;
+        }
+    }
+
+    & .features li {
+        min-height: 120px;
+    }
+}

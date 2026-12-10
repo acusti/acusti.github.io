@@ -1,0 +1,59 @@
+/* = Main Content Area
+ *-------------------------------------------------------------- */
+
+/* Main column */
+.main-content > section,
+.main-content > h1,
+.main-content > h2,
+.main-content > ul,
+.main-content > ol,
+.main-content > p,
+.main-content > div,
+.main-content > article > *,
+.home__intro {
+    margin-left: auto;
+    margin-right: auto;
+    width: 83%;
+    max-width: 760px;
+
+    @media (max-width: 500px) {
+        width: 90%;
+    }
+}
+
+.main-content {
+    padding: 5px 0 45px;
+    margin-top: 42px;
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+
+    @media (max-width: 500px) {
+        text-align: left;
+        margin-top: 38px;
+    }
+}
+
+#logo {
+    margin: 1.5rem auto 1rem;
+
+    & a {
+        display: block;
+        max-width: 560px;
+        margin: 0 auto;
+
+        & svg {
+            fill: var(--color-accent);
+            width: 100%;
+        }
+
+        &:hover {
+            background-image: none;
+            text-decoration: none;
+
+            & svg {
+                fill: var(--color-accent-dark);
+            }
+        }
+    }
+}

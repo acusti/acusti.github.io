@@ -1,0 +1,23 @@
+html {
+    /* 16px * 106.25% = 17px */
+    font-size: 106.25%;
+
+    /* Change font size (which will increase other relative sizes) first */
+    @media screen and (min-width: 723.8px) {
+        /* 16px * 112.5% = 18px */
+        font-size: 112.5%;
+    }
+
+    @media screen and (min-width: 844.76px) {
+        /* 16px * 125% = 20px */
+        font-size: 125%;
+    }
+
+    @media print {
+        /* 16px * 93.75% = 15px */
+        font-size: 93.75% !important;
+    }
+
+    /* Don't adjust font size on device orientation change in webkit */
+    -webkit-text-size-adjust: 100%;
+}

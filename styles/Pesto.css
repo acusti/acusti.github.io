@@ -1,0 +1,557 @@
+/*!
+   This document has been created with Marked.app <http://marked2app.com>
+   Please leave this notice in place, along with any additional credits below.
+   ---------------------------------------------------------------
+   Title: Pesto
+   Author: Andrew Patton @acusti <https://acusti.ca>
+   Description: Attention to typography, easy on the eyes, mobile first, retina-ready
+*/
+
+/* Normalize */
+@import "//cdn.jsdelivr.net/normalize/3.0.2/normalize.min.css";
+/* For performance, don't embed italic or monospace fonts */
+@import url("//fonts.googleapis.com/css?family=Source+Sans+Pro:300italic,400italic,700italic|Source+Code+Pro:400,700&subset=latin-ext");
+
+/* Syntax highlighting (https://github.com/aahan/pygments-github-style) */
+@import "./_pesto-syntax.css";
+/* Web fonts */
+@import "./_pesto-fonts.css";
+/* Font sizing */
+@import "./_pesto-font-sizing.css";
+
+/*
+ * Breakpoints, as literals because custom properties can’t be used in media
+ * query conditions. Derived from a 320px–950px range:
+ *   small 446px, medium 572px, large 798.8px, full 919.76px
+ * Font step breakpoints: medium 723.8px, large 844.76px
+ */
+
+:root {
+    --color-accent: rgb(141, 179, 89);
+    --color-text-body: rgb(87, 83, 74);
+    --color-text-light: rgb(184, 186, 188);
+}
+
+/* Set up defaults */
+html {
+    box-sizing: border-box;
+    color: var(--color-text-body);
+    font-family: "General Sans", system-ui, sans-serif;
+    font-weight: 400;
+
+    /* Use light weight for medium width and up (screen only) */
+    @media screen and (min-width: 723.8px) {
+        font-weight: 300;
+    }
+}
+
+/* Let box-sizing inherit from HTML */
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+/* Layout */
+body {
+    margin: 0 auto;
+    background-color: white;
+    line-height: 1.4;
+    max-width: 950px;
+    padding: 1rem 1.25rem;
+
+    @media (min-width: 446px) {
+        padding-left: 1.75rem;
+        padding-right: 1.75rem;
+    }
+
+    @media (min-width: 572px) {
+        padding: 2rem 3rem;
+    }
+
+    @media (min-width: 798.8px) {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+
+    @media (min-width: 919.76px) {
+        padding-left: 5rem;
+        padding-right: 5rem;
+    }
+
+    @media print {
+        padding: 3rem !important;
+
+        & h1:first-child {
+            margin-top: 0;
+        }
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+dt {
+    margin: 1rem 0;
+    font-weight: 700;
+
+    + p,
+    + ul,
+    + ol,
+    + dl {
+        margin-top: 0;
+    }
+}
+
+h1 {
+    font-size: 2em;
+    margin: 0.67em 0;
+}
+
+article > h1:first-child {
+    margin-top: 0;
+}
+
+/* BEGIN - Resume-specific styles */
+/* Heading 1 and first block of content immediately following have no margin between them */
+.resume h1 {
+    margin-bottom: 0;
+}
+
+.resume h1 + p,
+.resume h1 + section > :first-child {
+    margin-top: 0;
+}
+/* END - Resume-specific styles */
+
+h2,
+.article-list .article-title {
+    font-size: 1.45em;
+    margin: 1.25rem 0 0.75rem;
+}
+
+h3,
+dt {
+    font-size: 1.17em;
+}
+
+h4 {
+    font-size: 1em;
+}
+
+h5 {
+    font-size: 0.83em;
+}
+
+h6 {
+    font-size: 0.75em;
+    margin: 1rem 0;
+}
+
+/* Links */
+a {
+    color: var(--color-accent);
+}
+
+/* Custom underline */
+@media not print {
+    a {
+        text-decoration: none;
+        /* Underline via gradient background */
+        background-image: linear-gradient(
+            rgba(141, 179, 89, 0.25) 0%,
+            var(--color-accent) 100%
+        );
+        background-repeat: repeat-x;
+        background-size: 1px 1px;
+        background-position: 0 95%;
+        /* Clear descendors from underline */
+        text-shadow:
+            3px 0 white,
+            2px 0 white,
+            1px 0 white,
+            -1px 0 white,
+            -2px 0 white,
+            -3px 0 white;
+
+        &:hover {
+            color: #709143;
+            background-image: linear-gradient(to bottom, #7ea34b 0%, #7ea34b 100%);
+        }
+    }
+
+    /* Style selected links (or else text-shadow makes it look crazy ugly) */
+    a::selection,
+    a > *::selection {
+        background-color: #c9dbb0;
+        color: var(--color-text-body);
+        text-shadow: none;
+    }
+
+    h1,
+    h2,
+    h3 {
+        & a {
+            background-size: 1px 2px;
+        }
+    }
+}
+
+p,
+pre {
+    margin: 1em 0;
+}
+
+code,
+kbd,
+pre,
+samp,
+tt {
+    font-family: ui-monospace, "Source Code Pro", Menlo, Consolas, monospace;
+    font-size: 1em;
+    margin: 0;
+    padding: 0;
+}
+
+pre {
+    background-color: #f8f8f8;
+    font-size: 0.7rem;
+    overflow-x: auto;
+    padding: 1.3rem;
+    position: relative;
+    white-space: pre;
+    word-wrap: normal;
+}
+
+code,
+tt {
+    margin: 0 2px;
+    white-space: nowrap;
+    border: 1px solid #eaeaea;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    font-size: 0.85em;
+    color: var(--color-text-body);
+    padding: 0 5px;
+}
+
+pre > code {
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    border: none;
+    background: transparent;
+}
+
+aside {
+    display: block;
+    float: right;
+    width: 390px;
+}
+
+b,
+strong {
+    color: var(--color-text-body);
+    font-weight: 700;
+}
+
+blockquote {
+    color: var(--color-text-body);
+    font-size: 1.25em;
+    font-weight: 700;
+    margin: 2em 40px;
+}
+
+figure {
+    margin: 2em -1rem;
+
+    @media (min-width: 446px) {
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+    }
+
+    @media (min-width: 572px) {
+        margin-left: -2.75rem;
+        margin-right: -2.75rem;
+    }
+
+    @media (min-width: 798.8px) {
+        margin-left: -3.75rem;
+        margin-right: -3.75rem;
+    }
+
+    @media (min-width: 919.76px) {
+        margin-left: -4.75rem;
+        margin-right: -4.75rem;
+    }
+
+    > figcaption {
+        margin-top: 0.5em;
+    }
+}
+
+hr {
+    height: 0;
+    border: 0;
+    padding-top: 1px;
+    margin: 2.5em 0;
+    background: linear-gradient(
+        to right,
+        rgba(213, 214, 215, 0) 10%,
+        #d5d6d7 50%,
+        rgba(213, 214, 215, 0) 90%
+    );
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    border: 0 none;
+}
+
+ol > li::before {
+    color: var(--color-text-body);
+    content: counter(ol, decimal) ".";
+    counter-increment: ol;
+    font-weight: 700;
+    margin-right: 0.333em;
+    position: absolute;
+    right: 100%;
+}
+
+ul > li {
+    &::before {
+        background-color: var(--color-text-body);
+        border-radius: 50%;
+        content: "";
+        height: 4px;
+        width: 4px;
+        margin-right: 0.4rem;
+        margin-top: 0.6rem;
+        position: absolute;
+        right: 100%;
+    }
+
+    /* Media queries can’t be nested inside the ::before rule itself */
+    @media (min-width: 572px) {
+        &::before {
+            margin-right: 0.6rem;
+        }
+    }
+
+    @media (min-width: 723.8px) {
+        &::before {
+            height: 5px;
+            width: 5px;
+        }
+    }
+
+    @media (min-width: 844.76px) {
+        &::before {
+            height: 6px;
+            width: 6px;
+        }
+    }
+}
+
+ol,
+ul,
+dl {
+    margin-left: 0;
+    padding: 0;
+}
+
+:is(ol, ul, dl) :is(ol, ul, dl) {
+    margin-left: 1.25rem;
+}
+
+@media (min-width: 572px) {
+    ol,
+    ul,
+    dl,
+    :is(ol, ul, dl) :is(ol, ul, dl) {
+        margin-left: 1.5rem;
+    }
+}
+
+ol {
+    counter-reset: ol;
+}
+
+li + li,
+dd + dt {
+    margin-top: 0;
+}
+
+ul > li,
+ol > li {
+    position: relative;
+}
+
+li {
+    list-style: none outside none;
+}
+
+small,
+dd,
+figcaption {
+    color: var(--color-text-light);
+    display: block;
+    font-size: 0.8rem;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.footnote {
+    font-size: 0.8rem;
+    vertical-align: super;
+}
+
+tbody {
+    display: table-row-group;
+}
+
+tfoot {
+    display: table-footer-group;
+}
+
+table {
+    font-size: 0.89em;
+    padding: 0;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
+    width: 91%;
+    margin: 0 auto 2em auto;
+    border: 1px solid #ddd;
+    border-collapse: separate;
+    border-radius: 4px;
+
+    & :is(th, td) {
+        padding: 10px 10px 9px;
+        line-height: 18px;
+        text-align: left;
+    }
+
+    & th {
+        padding-top: 9px;
+        text-transform: uppercase;
+        vertical-align: middle;
+    }
+
+    & td {
+        vertical-align: top;
+        border-top: 1px solid #ddd;
+    }
+
+    & tbody th {
+        border-top: 1px solid #ddd;
+        vertical-align: top;
+    }
+}
+
+table th + th,
+table td + td,
+table th + td {
+    border-left: 1px solid #ddd;
+}
+
+table thead tr:first-child th:first-child,
+table tbody tr:first-child td:first-child {
+    border-radius: 4px 0 0 0;
+}
+
+table thead tr:first-child th:last-child,
+table tbody tr:first-child td:last-child {
+    border-radius: 0 4px 0 0;
+}
+
+table tbody tr:last-child td:first-child {
+    border-radius: 0 0 0 4px;
+}
+
+table tbody tr:last-child td:last-child {
+    border-radius: 0 0 4px 0;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+caption {
+    display: table-caption;
+    font-weight: 300;
+    font-size: 1.3em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    word-spacing: 0.2em;
+    background: rgba(0, 0, 0, 0.75);
+    color: #eee;
+    padding: 4px;
+    border-radius: 4px;
+    margin: 4px 0;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* grey out placeholders */
+::-webkit-input-placeholder {
+    color: #bfbfbf;
+}
+
+/* == Custom classes == */
+
+.nobr {
+    white-space: nowrap;
+}
+
+.article-date {
+    color: #c7c2b8;
+    display: block;
+    font-size: 0.8rem;
+}
+
+.projects__time-period {
+    display: inline-block;
+    width: 100%;
+    font-style: italic;
+    color: var(--color-text-light);
+
+    @media print, screen and (min-width: 572px) {
+        float: right;
+        width: auto;
+        font-style: normal;
+        font-weight: 700;
+        color: inherit;
+        text-wrap: nowrap;
+    }
+}
+
+@media print, screen and (min-width: 723.8px) {
+    .list-blocks__block {
+        display: inline-block;
+        vertical-align: top;
+        width: 50%;
+        padding-right: 14px;
+        margin-right: -4px;
+    }
+}
+
+/* == Print -- */
+@media print {
+    html {
+        font-size: 130%;
+    }
+
+    body {
+        padding-left: 0;
+        padding-right: 0;
+        max-width: 100%;
+        /* Prevent Chrome from tweaking text colors */
+        -webkit-print-color-adjust: exact;
+    }
+
+    ul > li::before {
+        height: 0.325em;
+        width: 0.325em;
+    }
+}

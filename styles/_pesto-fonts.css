@@ -1,0 +1,31 @@
+/* Web fonts, inlined as data URLs by the build */
+
+/* Body text */
+@font-face {
+    font-family: "General Sans";
+    src: url("./fonts/GeneralSans-Light.woff") format("woff");
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "General Sans";
+    src: url("./fonts/GeneralSans-LightItalic.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "General Sans";
+    src: url("./fonts/GeneralSans-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Body text bold */
+@font-face {
+    font-family: "General Sans";
+    src: url("./fonts/GeneralSans-Semibold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+}

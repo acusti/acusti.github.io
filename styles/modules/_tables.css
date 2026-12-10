@@ -1,0 +1,11 @@
+td,
+th {
+    padding: 0.5em;
+    border: 2px solid var(--color-bkg);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+th {
+    font-weight: 700;
+    background: black;
+}

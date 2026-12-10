@@ -1,0 +1,86 @@
+/*
+ * Custom link underline. The `.main-content` and `footer` selectors are written
+ * out rather than nested under a shared parent, which would wrap them in `:is()`
+ * and raise the specificity of the `footer` rules.
+ */
+.main-content a,
+footer a {
+    color: var(--color-accent);
+    text-decoration: none;
+    /* Underline via gradient background */
+    background-repeat: repeat-x;
+    background-size: 1px 1px;
+    background-position: 0 95%;
+    cursor: pointer;
+    /* Clear descendors from underline */
+    text-shadow:
+        3px 0 var(--color-bkg),
+        2px 0 var(--color-bkg),
+        1px 0 var(--color-bkg),
+        -1px 0 var(--color-bkg),
+        -2px 0 var(--color-bkg),
+        -3px 0 var(--color-bkg);
+}
+
+.main-content a:hover,
+footer a:hover {
+    color: var(--color-accent);
+    background-image: linear-gradient(
+        to bottom,
+        var(--color-accent) 0%,
+        var(--color-accent) 100%
+    );
+    text-decoration: none;
+
+    /* Tweak position + thickness for high res (1.75x and up) displays */
+    @media (-webkit-min-device-pixel-ratio: 1.75), (min-resolution: 168dpi) {
+        background-image: linear-gradient(
+            rgba(249, 85, 28, 0.25) 0%,
+            var(--color-accent) 100%
+        );
+        background-position: 0 85%;
+    }
+}
+
+/* Style selected links (or else text-shadow makes it look crazy ugly) */
+.main-content a::selection,
+footer a::selection,
+.main-content a > *::selection,
+footer a > *::selection {
+    background-color: var(--color-accent-selection);
+    color: var(--color-text);
+    text-shadow: none;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.main-content :is(h1, h2, h3) a,
+footer :is(h1, h2, h3) a {
+    background-size: 1px 2px;
+}
+
+.link--more::after {
+    content: "\00a0›";
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+a.download--target {
+    display: inline-block;
+    border-radius: 50%;
+    padding: 1em;
+    background-color: var(--color-accent-dark);
+    transition: background-color var(--transition-duration-opacity);
+
+    &:hover {
+        background-color: var(--color-accent);
+        background-image: none;
+    }
+
+    > img {
+        display: block;
+    }
+}

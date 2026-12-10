@@ -1,0 +1,57 @@
+.accordion {
+    background-color: #e6e4e6;
+    padding: 4px 20px 14px;
+    margin: 5px auto 20px;
+
+    & :is(p, blockquote) {
+        color: #555;
+        text-shadow: 0 1px 1px white;
+    }
+}
+
+.main-content .accordion a {
+    color: #333b62;
+
+    &,
+    &:hover {
+        text-shadow:
+            3px 0 #e6e4e6,
+            2px 0 #e6e4e6,
+            1px 0 #e6e4e6,
+            -1px 0 #e6e4e6,
+            -2px 0 #e6e4e6,
+            -3px 0 #e6e4e6;
+        background-image: linear-gradient(to bottom, #333b62 0%, #333b62 100%);
+    }
+}
+
+.mooblock-title {
+    color: #333b62;
+    text-align: left;
+    background: url("/images/icon-showhide1.png") no-repeat -24px 5px;
+    padding-left: 22px;
+    margin: 0.7em 0 0;
+    text-shadow: none;
+    cursor: pointer;
+
+    &.expanded {
+        background-position: 0 -22px;
+    }
+}
+
+.mooblock-el {
+    height: 0;
+    padding-left: 22px;
+    font-size: 0.85rem;
+}
+
+.showhide2 {
+    & .mooblock-title {
+        background-image: url("/images/icon-showhide2.png");
+        background-position: -25px 8px;
+
+        &.expanded {
+            background-position: 1px -21px;
+        }
+    }
+}

@@ -1,0 +1,17 @@
+.image-comparison-toggle {
+    display: inline-block;
+    background: var(--color-accent-dark);
+    color: white;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.8;
+    padding: 0 0.75rem;
+    cursor: pointer;
+    border-radius: 3px;
+
+    & code {
+        font-size: 0.9rem;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+}

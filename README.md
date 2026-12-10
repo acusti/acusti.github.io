@@ -17,9 +17,11 @@ To build the production JS and CSS bundles:
 yarn build
 ```
 
-The stylesheets are still compiled with Compass, which is no longer maintained.
-The `build-css` and `watch:css` scripts run it through `scripts/compass.rb` so
-that it works on current Ruby, so use those rather than calling `compass` directly.
+The stylesheets are plain CSS with [native nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting),
+so they need a 2023 or newer browser. The sources are `styles/style.css` and
+`styles/Pesto.css` (used only by the resume), and [esbuild](https://esbuild.github.io/)
+bundles and minifies them into `css/`, inlining the fonts and SVG icons. The
+compiled files are committed, so run `yarn build` after changing a stylesheet.
 
 Jekyll needs a UTF-8 locale. If your shell doesn’t set one, prefix the commands
 below with `LANG=en_US.UTF-8`.

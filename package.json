@@ -4,11 +4,11 @@
     "scripts": {
         "format": "prettier --write .",
         "start": "npm run serve",
-        "build-css": "bundle exec ruby scripts/compass.rb compile --environment production ./styles",
+        "build-css": "esbuild styles/style.css styles/Pesto.css --bundle --minify --sourcemap --legal-comments=inline --outdir=css --loader:.woff=dataurl --loader:.svg=dataurl '--external:/images/*'",
         "build-js": "esbuild scripts/main.js --bundle --minify --outfile=app-built.js",
         "build": "npm run build-css && npm run build-js",
         "watch:jekyll": "bundle exec jekyll serve --watch --config _config.yml,_config-local.yml,_config-dev.yml --drafts",
-        "watch:css": "bundle exec ruby scripts/compass.rb watch ./styles",
+        "watch:css": "npm run build-css -- --watch=forever",
         "serve": "run-p 'watch:*'",
         "serve:prod": "npm run build && bundle exec jekyll serve --config _config.yml,_config-local.yml"
     },

@@ -1,0 +1,33 @@
+.posts-list,
+.posts-list--featured {
+    clear: both;
+}
+
+.posts-list--featured {
+    & article {
+        margin-bottom: 1em;
+    }
+
+    & h1 {
+        font-size: 2.5rem;
+    }
+
+    & .baseline {
+        margin-top: -0.75rem;
+    }
+}
+
+.posts-list {
+    margin-bottom: 1.5em;
+    line-height: 1.2;
+
+    & dt.post__date {
+        margin-bottom: 0;
+        color: var(--color-text-muted);
+    }
+
+    & dd {
+        padding-bottom: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+}

@@ -1,0 +1,88 @@
+/* Link size is 50px */
+.follow-links {
+    margin-top: 1.5rem;
+    text-align: center;
+
+    .page--about & {
+        margin-top: -4.75em;
+        text-align: right;
+        height: 4em;
+
+        @media (max-width: 500px) {
+            margin-top: -4.25em;
+        }
+
+        & .follow-link {
+            margin-left: 0.3em;
+            margin-right: 0.3em;
+
+            @media (max-width: 500px) {
+                margin: 0;
+            }
+        }
+    }
+}
+
+/* Media queries can’t be nested inside the ::before rules themselves */
+a.follow-link {
+    display: inline-block;
+    padding-left: 50px;
+    width: 0;
+    height: 50px;
+    overflow: hidden;
+    margin: 0 0.75em;
+
+    &:last-child {
+        margin-right: 0;
+    }
+
+    &::before {
+        display: inline-block;
+        content: "";
+        width: 50px;
+        margin-left: -50px;
+        height: 50px;
+        background-repeat: no-repeat;
+        background-position: center center;
+    }
+
+    &.twitter {
+        &::before {
+            background-size: auto 40px;
+            background-image: url("../../images/twitter-white.svg");
+        }
+
+        @media (max-width: 500px) {
+            &::before {
+                background-size: auto 35px;
+            }
+        }
+
+        &:hover::before,
+        &:active::before {
+            background-image: url("../../images/twitter-color.svg");
+        }
+    }
+
+    &.github {
+        &::before {
+            background-size: auto 45px;
+            background-image: url("../../images/github-white.svg");
+        }
+
+        @media (max-width: 500px) {
+            &::before {
+                background-size: auto 40px;
+            }
+        }
+
+        &:hover::before,
+        &:active::before {
+            background-image: url("../../images/github-color.svg");
+        }
+    }
+
+    &:hover {
+        background-image: none;
+    }
+}

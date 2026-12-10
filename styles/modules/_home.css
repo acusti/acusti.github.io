@@ -1,0 +1,27 @@
+.home__intro {
+    display: flex;
+
+    > p {
+        width: 100%;
+        max-width: 100%;
+
+        &:first-child {
+            margin-left: -30px;
+            margin-right: 25px;
+
+            @media (max-width: 630px) {
+                display: none;
+            }
+        }
+
+        & a {
+            -webkit-hyphens: none;
+            hyphens: none;
+        }
+    }
+
+    & .link--more {
+        margin-top: 0;
+        float: right;
+    }
+}

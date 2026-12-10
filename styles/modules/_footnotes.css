@@ -1,0 +1,16 @@
+a[rel="footnote"] {
+    display: inline-block;
+    vertical-align: super;
+    line-height: 1;
+    font-size: 0.7rem;
+    padding: 0 0.15rem;
+}
+
+.footnotes {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    margin-top: 0.75rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0.75rem;
+}
