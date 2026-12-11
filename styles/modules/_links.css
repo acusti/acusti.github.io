@@ -3,8 +3,7 @@
  * out rather than nested under a shared parent, which would wrap them in `:is()`
  * and raise the specificity of the `footer` rules.
  */
-.main-content a,
-footer a {
+.main-content a {
     color: var(--color-accent);
     text-decoration: none;
     /* Underline via gradient background */
@@ -20,45 +19,42 @@ footer a {
         -1px 0 var(--color-bkg),
         -2px 0 var(--color-bkg),
         -3px 0 var(--color-bkg);
-}
 
-.main-content a:hover,
-footer a:hover {
-    color: var(--color-accent);
-    background-image: linear-gradient(
-        to bottom,
-        var(--color-accent) 0%,
-        var(--color-accent) 100%
-    );
-    text-decoration: none;
-
-    /* Tweak position + thickness for high res (1.75x and up) displays */
-    @media (-webkit-min-device-pixel-ratio: 1.75), (min-resolution: 168dpi) {
+    &:hover {
+        color: var(--color-accent);
         background-image: linear-gradient(
-            rgba(249, 85, 28, 0.25) 0%,
+            to bottom,
+            var(--color-accent) 0%,
             var(--color-accent) 100%
         );
-        background-position: 0 85%;
+        text-decoration: none;
+    
+        /* Tweak position + thickness for high res (1.75x and up) displays */
+        @media (-webkit-min-device-pixel-ratio: 1.75), (min-resolution: 168dpi) {
+            background-image: linear-gradient(
+                rgba(249, 85, 28, 0.25) 0%,
+                var(--color-accent) 100%
+            );
+            background-position: 0 85%;
+        }
+    }
+
+    /* Style selected links (or else text-shadow makes it look crazy ugly) */
+    &::selection,
+    & > *::selection {
+        background-color: var(--color-accent-selection);
+        color: var(--color-text);
+        text-shadow: none;
     }
 }
 
-/* Style selected links (or else text-shadow makes it look crazy ugly) */
-.main-content a::selection,
-footer a::selection,
-.main-content a > *::selection,
-footer a > *::selection {
-    background-color: var(--color-accent-selection);
-    color: var(--color-text);
-    text-shadow: none;
-}
 
 a {
     color: var(--color-accent);
     text-decoration: none;
 }
 
-.main-content :is(h1, h2, h3) a,
-footer :is(h1, h2, h3) a {
+.main-content :is(h1, h2, h3) a {
     background-size: 1px 2px;
 }
 
