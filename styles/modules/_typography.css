@@ -62,9 +62,13 @@ h2 {
 }
 
 h3 {
-    font-size: 1.8rem;
+    font-family: var(--font-header);
+    font-weight: 400;
+    font-size: 1.4rem;
     line-height: 1.2;
     margin: 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
 }
 
 h4 {
