@@ -29,10 +29,9 @@
 .home__image {
     float: left;
     width: 50%;
+    margin-left: -32px;
     /* Room for shape-margin at the reel’s widest point: it can’t pass this box */
-    margin-right: 14px;
-    /* Hang the reel out past the left edge of the column */
-    margin-left: -30px;
+    margin-right: 24px;
     /* Keeps the same space above “Latest” when the reel is the lowest thing */
     margin-bottom: 27px;
     /* Right reel (a circle), then the narrower deck below it */
@@ -57,7 +56,7 @@
             0 100%
         )
         content-box;
-    shape-margin: 14px;
+    shape-margin: 21px;
 
     @media (max-width: 630px) {
         display: none;
