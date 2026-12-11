@@ -6,6 +6,7 @@
     > p {
         width: 100%;
         max-width: 100%;
+        margin-bottom: 0;
 
         & a {
             -webkit-hyphens: none;
@@ -32,8 +33,6 @@
     margin-left: -32px;
     /* Room for shape-margin at the reel’s widest point: it can’t pass this box */
     margin-right: 24px;
-    /* Keeps the same space above “Latest” when the reel is the lowest thing */
-    margin-bottom: 27px;
     /* Right reel (a circle), then the narrower deck below it */
     shape-outside: polygon(
             0 0,
@@ -43,16 +42,17 @@
             93.2% 7.9%,
             96.9% 13.6%,
             99.2% 20%,
-            /* Held to 33%, past the true curve, to push the fourth line out */
             100% 27.1%,
+            /* Held to 33%, past the true curve, to push the fourth line out */
             100% 33%,
-            99.2% 34%,
+            99% 34%,
             /* Drawn inside the lower curve, so those lines sit closer to it */
             95.5% 40.7%,
-            91% 46.3%,
-            85.5% 50.4%,
-            83.1% 55%,
-            83.1% 100%,
+            91% 47%,
+            /* Intentionally wider than the real deck so it looks less cramped */
+            85% 50.4%,
+            85% 55%,
+            85% 100%,
             0 100%
         )
         content-box;
