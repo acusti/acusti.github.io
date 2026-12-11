@@ -4,19 +4,17 @@
     text-align: center;
 
     .page--about & {
-        margin-top: -4.25rem;
-        text-align: right;
-        height: 4em;
-
-        @media (max-width: 500px) {
-            margin-top: -4rem;
+        @media (min-width: 590px) {
+            margin-top: -4.25rem;
+            text-align: right;
+            height: 4em;
         }
 
         & .follow-link {
             margin-left: 0.3em;
             margin-right: 0.3em;
 
-            @media (max-width: 500px) {
+            @media (max-width: 680px) {
                 margin: 0;
             }
         }
