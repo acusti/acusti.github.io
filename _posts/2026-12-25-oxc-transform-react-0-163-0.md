@@ -7,7 +7,7 @@ published: false
 tags: [react, react-compiler, oxc, vite, eslint, javascript, typescript]
 ---
 
-`oxc-transform-react` [0.163.0][release] changes which components get compiled. Components with a react-hooks `eslint-disable` comment and ones that use `??=` are now compiled, and there’s one new case that gets skipped. It also fixes compiled components that crashed or showed the wrong thing.
+The [0.163.0][release] release of `oxc-transform-react` changes which components get compiled. Components with a react-hooks `eslint-disable` comment and ones that use `??=` are now compiled, and there’s one new case that gets skipped. It also fixes compiled components that crashed or showed the wrong thing.
 
 I’m comparing it to 0.158.0, the last version that I upgraded to. (0.159.0 through 0.161.0 were never published to npm.)
 

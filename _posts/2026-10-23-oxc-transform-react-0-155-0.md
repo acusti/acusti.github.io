@@ -7,7 +7,7 @@ published: false
 tags: [react, react-compiler, oxc, vite, javascript, unicode]
 ---
 
-`oxc-transform-react` [0.155.0][release] is largely irrelevant to React Compiler users. The one fix that affects them only applies to code with half of an emoji in it.
+The [0.155.0][release] release of `oxc-transform-react` is largely irrelevant to React Compiler users. The one fix that affects them only applies to code with half of an emoji in it.
 
 JavaScript strings are UTF-16, so an emoji like 😀 is stored as two code units: a high surrogate followed by a low surrogate. If you cut a string between them, you’re left with a lone surrogate, which renders as a � or nothing at all. So code that truncates text will often check for one at the cut:
 
