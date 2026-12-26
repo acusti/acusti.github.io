@@ -122,6 +122,16 @@ code {
     text-shadow: 0 1px 1px black;
 }
 
+/* the same size relative to its text that code has in a paragraph (18px to 20px) */
+:is(h1, h2, h3, h4, h5) code {
+    font-size: 0.9em;
+
+    /* small enough for a 20-character identifier to fit on one line of a phone */
+    @media (max-width: 500px) {
+        font-size: 0.6em;
+    }
+}
+
 ins {
     text-decoration: none;
 }
